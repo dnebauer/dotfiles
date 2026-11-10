@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # lesspipe.sh, a preprocessor for less
-lesspipe_version=2.29
+lesspipe_version=2.30
 # Author: Wolfgang Friebel (wp.friebel AT gmail.com)
 # LICENSE: GPL-2.0-or-later
 
@@ -36,8 +36,7 @@ filetype () {
 	fi
 	fext=$(fileext "$fname")
 	### get file type from mime type
-	ft=$(file -L -s -b --mime "$1" 2> /dev/null)
-	[[ $? ]] && ft=$(file -s -b --mime "$1" 2> /dev/null)
+	ft=$(file -L -s -b --mime "$1" 2> /dev/null) || ft=$(file -s -b --mime "$1" 2> /dev/null)
 	[[ $ft == *=* ]] && fchar="${ft##*=}" || fchar=utf-8
 	fcat="${ft%/*}"
 	ft="${ft#*/}"; ft="${ft%;*}"; ft="${ft#x-script.}"; ft="${ft#x-}"
@@ -117,6 +116,8 @@ filetype () {
 				ftype=csr ;;
 			*PEM\ certificate)
 				ftype=x509 ;;
+			*Perl*)
+				ftype=perl ;;
 			*Microsoft\ OOXML)
 				ftype=docx ;;
 			Apple\ binary\ property\ list)
@@ -562,7 +563,7 @@ colorizer_cmd () {
 
 has_colorizer () {
 	[[ $COLOR == *always ]] || return
-	[[ $(wc -c  < "$1") -lt $LESS_MAXSIZE_COLOR ]] || return
+	[[ $1 == - || $(wc -c  < "$1") -lt $LESS_MAXSIZE_COLOR ]] || return
 	[[ $2 == plain || -z $2 ]] && return
 	prog=$(find_colorizer)
 	# prefer an explicitly requested language
@@ -755,7 +756,7 @@ isfinal () {
 		# if fileext set, we need to filter to get rid of .fileext
 		#[[ -n $fileext && "$1" != - ]] && cat "$1" && return
 		#[[ -n $fileext && "$1" != - ]] && return
-		[[ "$1" != - ]] && return
+		#[[ "$1" != - ]] && return
 		cat "$final_input"
 	fi
 }
