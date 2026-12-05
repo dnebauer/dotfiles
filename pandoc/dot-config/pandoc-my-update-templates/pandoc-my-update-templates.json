@@ -125,10 +125,7 @@
         ],
         ["DOWNLOAD_ROOT/default.jira", "STOW_TEMPLATES_DIR/default.jira"],
         ["DOWNLOAD_ROOT/default.latex", "STOW_TEMPLATES_DIR/default.latex"],
-        [
-          "DOWNLOAD_ROOT/default.latex.orig",
-          "STOW_TEMPLATES_DIR/default.latex.orig"
-        ],
+        ["DOWNLOAD_ROOT/default.t2t", "STOW_TEMPLATES_DIR/default.t2t"],
         ["DOWNLOAD_ROOT/default.man", "STOW_TEMPLATES_DIR/default.man"],
         [
           "DOWNLOAD_ROOT/default.markdown",
