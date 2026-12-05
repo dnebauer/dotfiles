@@ -36,8 +36,6 @@ return {
       end
       -- require pandoc and my-panzer for output generation
       check_executables({ "pandoc", "my-panzer" }, "Cannot find the executables needed to generate output")
-      -- require pandoc-crossref filter for cross-referencing
-      check_executables({ "pandoc-crossref" }, "Cannot find the pandoc-crossref filter")
       -- enable pandoc functionality for markdown files
       -- while using the markdown filetype and syntax
       vim.g["pandoc#filetypes#handled"] = {
